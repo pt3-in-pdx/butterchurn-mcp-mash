@@ -3,7 +3,13 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
+const staticMasher = process.env.MASHER_STATIC === "1";
+
 export default defineConfig({
+  base: staticMasher ? "/butterchurn-mcp-mash/" : "/",
+  build: staticMasher
+    ? { rollupOptions: { input: path.resolve(__dirname, "masher.html") } }
+    : undefined,
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
