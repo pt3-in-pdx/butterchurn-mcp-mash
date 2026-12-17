@@ -61,7 +61,8 @@ export default function MasherPage() {
   const [blend, setBlend] = useState(initialRecipe?.blend ?? 50);
   const [notice, setNotice] = useState("");
 
-  const a = presets.find((preset) => matches(preset, refA)) ?? presets[0] ?? null;
+  const a =
+    presets.find((preset) => matches(preset, refA)) ?? presets[0] ?? null;
   const b = presets.find((preset) => matches(preset, refB)) ?? presets[1] ?? a;
   const ready = !loading && !!a && !!b;
 
@@ -83,7 +84,9 @@ export default function MasherPage() {
   const randomize = () => {
     if (presets.length < 2) return;
     const first = Math.floor(Math.random() * presets.length);
-    const second = (first + 1 + Math.floor(Math.random() * (presets.length - 1))) % presets.length;
+    const second =
+      (first + 1 + Math.floor(Math.random() * (presets.length - 1))) %
+      presets.length;
     setRefA(toRef(presets[first]));
     setRefB(toRef(presets[second]));
     setNotice("");
@@ -120,7 +123,9 @@ export default function MasherPage() {
       const selectedA = presets.find((preset) => matches(preset, value.a));
       const selectedB = presets.find((preset) => matches(preset, value.b));
       if (!selectedA || !selectedB) {
-        throw new Error("A preset in this recipe is not in the currently loaded library.");
+        throw new Error(
+          "A preset in this recipe is not in the currently loaded library.",
+        );
       }
       setRefA(toRef(selectedA));
       setRefB(toRef(selectedB));
@@ -163,8 +168,14 @@ export default function MasherPage() {
         </div>
       </div>
 
-      {loading && <p className="text-sm text-zinc-400">Loading MilkDrop presets…</p>}
-      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+      {loading && (
+        <p className="text-sm text-zinc-400">Loading MilkDrop presets…</p>
+      )}
+      {error && (
+        <p role="alert" className="text-sm text-red-400">
+          {error}
+        </p>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <label className="space-y-1.5 text-sm text-zinc-300">
@@ -174,7 +185,9 @@ export default function MasherPage() {
             disabled={!ready}
             value={a?.index ?? ""}
             onChange={(event) => {
-              const selected = presets.find((preset) => preset.index === Number(event.target.value));
+              const selected = presets.find(
+                (preset) => preset.index === Number(event.target.value),
+              );
               if (selected) setRefA(toRef(selected));
             }}
             className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm"
@@ -193,7 +206,9 @@ export default function MasherPage() {
             disabled={!ready}
             value={b?.index ?? ""}
             onChange={(event) => {
-              const selected = presets.find((preset) => preset.index === Number(event.target.value));
+              const selected = presets.find(
+                (preset) => preset.index === Number(event.target.value),
+              );
               if (selected) setRefB(toRef(selected));
             }}
             className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm"
@@ -237,7 +252,10 @@ export default function MasherPage() {
             <div className="absolute inset-0">
               <PresetPreview preset={a} className="w-full h-full" />
             </div>
-            <div className="absolute inset-0 pointer-events-none" style={{ opacity: blend / 100 }}>
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{ opacity: blend / 100 }}
+            >
               <PresetPreview preset={b} className="w-full h-full" />
             </div>
           </>
@@ -271,13 +289,16 @@ export default function MasherPage() {
             }}
           />
         </label>
-        <span role="status" className="text-xs text-zinc-400">{notice}</span>
+        <span role="status" className="text-xs text-zinc-400">
+          {notice}
+        </span>
       </div>
       <p className="text-xs text-zinc-500 max-w-3xl">
-        This prototype uses the existing synthetic beat input, not Chrome tab audio yet.
-        The two presets render independently and are blended by opacity; this does not
-        merge their equations into a new MilkDrop preset. Your latest recipe is saved in
-        this browser. Export JSON for a portable backup.
+        This prototype uses the existing synthetic beat input, not Chrome tab
+        audio yet. The two presets render independently and are blended by
+        opacity; this does not merge their equations into a new MilkDrop preset.
+        Your latest recipe is saved in this browser. Export JSON for a portable
+        backup.
       </p>
     </div>
   );
