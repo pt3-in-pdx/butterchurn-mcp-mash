@@ -12,6 +12,7 @@ import {
   Moon,
   Music2,
   Settings,
+  SlidersHorizontal,
   Sun,
   Terminal,
   Wrench,
@@ -30,6 +31,7 @@ import Chat from "./pages/Chat";
 import Dashboard from "./pages/Dashboard";
 import HelpPage from "./pages/Help";
 import LogsPage from "./pages/Logs";
+import MasherPage from "./pages/MasherPage";
 import PresetsPage from "./pages/PresetsPage";
 import SettingsPage from "./pages/Settings";
 import Skills from "./pages/Skills";
@@ -40,6 +42,7 @@ import VisualizerPage from "./pages/VisualizerPage";
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/toolbox", label: "Toolbox", icon: Box },
+  { to: "/masher", label: "Masher", icon: SlidersHorizontal },
   { to: "/presets", label: "Presets", icon: Grid3X3 },
   { to: "/visualizer", label: "Visualizer", icon: Music2 },
   { to: "/tools", label: "Tools", icon: Wrench },
@@ -246,6 +249,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Dashboard backendOk={backendOk} />} />
                 <Route path="/toolbox" element={<ToolboxPage />} />
+                <Route path="/masher" element={<MasherPage />} />
                 <Route path="/presets" element={<PresetsPage />} />
                 <Route
                   path="/demo"

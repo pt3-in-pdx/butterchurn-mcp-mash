@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 declare module "butterchurn" {
   interface Visualizer {
     render(): void;

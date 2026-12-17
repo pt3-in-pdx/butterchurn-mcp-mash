@@ -17,8 +17,8 @@ const _EAGER_PACKS = [
 ];
 
 const LAZY_PACKS: Record<string, string> = {
-  "ProjectM Cream Geo": "/presets/projectmCreamGeo.json.gz",
-  "ProjectM Cream Particles": "/presets/projectmCreamParticles.json.gz",
+  "ProjectM Cream Geo": `${import.meta.env.BASE_URL}presets/projectmCreamGeo.json.gz`,
+  "ProjectM Cream Particles": `${import.meta.env.BASE_URL}presets/projectmCreamParticles.json.gz`,
 };
 
 let cached: PresetEntry[] | null = null;
@@ -219,7 +219,9 @@ async function loadAllPacks(): Promise<Omit<PresetEntry, "index">[]> {
     })(),
     (async () => {
       try {
-        const raw = await fetchPack("/presets/projectmOriginal.json.gz");
+        const raw = await fetchPack(
+          `${import.meta.env.BASE_URL}presets/projectmOriginal.json.gz`,
+        );
         return flattenEntries(raw, "ProjectM Original");
       } catch {
         return [];
