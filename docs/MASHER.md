@@ -24,6 +24,16 @@ The desired primary flow is a Chrome extension that captures sound from the tab 
 
 When implementing this, refactor the current audio hooks so **one** source/analysis graph drives both renderers. Avoid prompting for microphone or desktop capture once per canvas. The original beat generator remains an offline/test fallback.
 
+## Free online preview (GitHub Pages)
+
+A standalone browser-only Masher entry now lives at `webapp/masher.html`, mounted by `webapp/src/masher-main.tsx`. To keep the existing backend-oriented application untouched, the `MASHER_STATIC=1` Vite build uses only that HTML entry and the repository-specific GitHub Pages base path.
+
+The `.github/workflows/masher-pages.yml` workflow builds on pull requests and uploads a downloadable preview artifact; once merged into `master`, it builds and deploys to GitHub Pages.
+
+The fork owner must enable GitHub Actions on the repository **Actions** tab if GitHub displays the fork-workflows disabled notice, and set **Settings → Pages → Build and deployment → Source → GitHub Actions**. Then we can check the PR build result before merging. After a successful deployment, the intended site address is `https://pt3-in-pdx.github.io/butterchurn-mcp-mash/`.
+
+The site is not published until a successful workflow run and GitHub Pages deployment. No tab audio or backend is needed for this static prototype.
+
 ## Deployment roadmap
 
 Aim for a static web build hosted for free initially (GitHub Pages is an option). The existing Vite app currently assumes root-relative asset URLs, BrowserRouter, and backend `/api` endpoints. A subpath deployment therefore needs Vite base/routing work, and backend-dependent screens must either be removed from the static edition or degrade gracefully. No static deployment has been configured yet.
