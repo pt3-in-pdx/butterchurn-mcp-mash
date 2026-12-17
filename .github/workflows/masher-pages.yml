@@ -37,7 +37,7 @@ jobs:
         working-directory: webapp
         run: |
           ROLLUP_VERSION="$(node -p "require('./node_modules/rollup/package.json').version")"
-          npm install --no-save --package-lock=false "@rollup/rollup-linux-x64-gnu@\$ROLLUP_VERSION"
+          npm install --no-save --package-lock=false "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
       - name: Typecheck and build standalone Masher
         working-directory: webapp
         env:
