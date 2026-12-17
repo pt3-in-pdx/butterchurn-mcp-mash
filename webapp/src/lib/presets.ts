@@ -219,7 +219,9 @@ async function loadAllPacks(): Promise<Omit<PresetEntry, "index">[]> {
     })(),
     (async () => {
       try {
-        const raw = await fetchPack(`${import.meta.env.BASE_URL}presets/projectmOriginal.json.gz`);
+        const raw = await fetchPack(
+          `${import.meta.env.BASE_URL}presets/projectmOriginal.json.gz`,
+        );
         return flattenEntries(raw, "ProjectM Original");
       } catch {
         return [];
